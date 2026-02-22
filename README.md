@@ -1,45 +1,78 @@
-# Personal Passion Project
+# Cardjes - Personal Passion Project
 
-A Personal passion project is meant to delve deeper into a (new) technology. To show you are capable of lifelong learning. And to explore and research on your own.
-Challenge yourself as a developer, it is not a production for a commercial partner.
+Cardjes is a personal passion project focused on learning by building: creating a multiplayer web card game with Vue/Nuxt, from game rules to realtime gameplay.
 
-## Client:
+This project started as a standalone Vue + Node setup and is now migrated to a full-stack **Nuxt** app.
+The WebSocket server runs on the Nuxt server (Nitro) using Socket.IO.
 
-Mainly myself.
+## Why this project
 
-Vue.js appears to be loved amongst developers. It is supposed to be easier to get into, make a lot of sense, and have great automatic re-rendering optimizations. And the Vue.js job opportunities keep increasing.
+The goal is to explore Vue deeply in a practical way and prove lifelong learning through a complete, functional product.
+I enjoy playing card games with friends and family, often with unofficial "cafe rules", so this is a natural domain to build in.
 
-_A great way to learn a technology is to build a functional project with it._
+Core question:
+How well can Vue/Nuxt be used as the interface for an easily joinable multiplayer web card game?
 
-I have always enjoyed playing card games with family and friends and we would often use unofficial rules (aka caféregels) to make it more fun.
+## Goals
 
-I want to learn Vue by creating a web card game that allows me to easily play with my friends or family. It should be platform-independent.
+- Build a fluid multiplayer card game experience for browser users
+- Keep the UI reactive and state-driven
+- Make joining and playing simple through shareable room URLs
+- Support multiple devices and screen sizes
+- Keep security and game validation server-side
 
-## Core Project Statement:
+## Current stack
 
-How to use Vue in general, and how (well) can Vue be used as a game interface for a web cardgame?
+- Nuxt/Vue
+- Socket.IO (server + client)
+- In-memory game engine on the server
 
-Make an easily joinable multiplayer web card game using Vue for the interface.
-It should work seamlessly across devices and screen sizes.
-Security and win conditions should be handled by a server.
+## Current features
 
-## Deliverables:
+- Username login (sanitized + unique)
+- Lobby with online presence
+- Create / join / leave rooms
+- Host can fill the lobby with CPU/bot players
+- President game flow (3-8 players)
+- Server-side validation for moves and turns
+- Pass mechanics + new trick reset
+- End-of-round ranking
+- New-round tax swap: previous president and last player exchange cards (best/worst)
+- Responsive UI with animations and toasts
 
-- A fluid, seamless web game experience
-- Reactive UI based on game states
-- Join friends easily & play away (URL)
-- Extra: Custom games (Set your own rules)
-- Extra: Join random people (Matchmaking)
-- Extra: friend list for quick invites
+## Roadmap ideas
 
-**Follow my progress: https://aaronhowest.wixsite.com/passionprojectblog**
+- Custom game rules
+- Matchmaking for random players
+- Friend list for quick invites
 
-**My demo repositories:**
+## Project structure
 
-- https://github.com/aaronharinck/demo-multiplayer-cardgame-highcard
+- `app/pages/` Nuxt routes (`/`, `/rules`, `/play`, `/play/[roomId]`)
+- `app/components/` UI components
+- `app/composables/` client socket state
+- `app/assets/` global styling
+- `server/plugins/socket.ts` Socket.IO server setup
+- `server/utils/game-engine.ts` game state and rules
 
-- https://github.com/aaronharinck/vue-socketio-rooms
+## Run locally
 
-**Online deploy**
+```bash
+npm install
+npm run dev
+```
 
-- https://deploy-demo-vue-rooms-client.vercel.app/
+Open `http://localhost:3000`.
+
+## Build and preview
+
+```bash
+npm run build
+npm run preview
+```
+
+## Progress and references
+
+- Progress blog: https://aaronhowest.wixsite.com/passionprojectblog
+- Early demo repo: https://github.com/aaronharinck/demo-multiplayer-cardgame-highcard
+- Early demo repo: https://github.com/aaronharinck/vue-socketio-rooms

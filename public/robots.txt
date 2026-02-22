@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /play
+Disallow: /play/
+Disallow: /socket.io/
